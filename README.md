@@ -14,6 +14,21 @@ Die ganze Seite liegt hinter einem gemeinsamen Haus-Passwort.
 
 ---
 
+## Für dein eigenes Wohnheim
+
+Du willst das bei dir einsetzen? Gern — der Code steht unter der [MIT-Lizenz](LICENSE).
+Am einfachsten über **„Use this template"** auf GitHub (eigenes Repo ohne unsere
+Commit-Historie). Anpassen musst du nur wenig:
+
+- **Farben:** `src/styles/tokens.css` — `--color-accent*` (hell + dunkel) auf eure
+  Hausfarbe setzen. Kontraste prüft die E2E-Suite (axe), also danach `npx playwright test`.
+- **Texte:** Seitenname in `src/routes/+layout.svelte` und `src/routes/login/+page.svelte`,
+  Datenschutz-Text in `src/routes/datenschutz/+page.svelte` (wer hostet, wen man fragt),
+  Ruhezeiten-Hinweis in `src/lib/components/BookingFormFields.svelte`.
+- **Regeln:** max. Vorlauf/Dauer als Konstanten in `src/lib/validation/booking.ts`.
+- **Betrieb:** eigenes `HAUS_PASSWORT`/`SESSION_SECRET` setzen — siehe
+  [Betrieb](#betrieb-für-den-hoster) unten.
+
 ## Betrieb (für den Hoster)
 
 ### Voraussetzungen
@@ -175,3 +190,7 @@ CI (GitHub Actions) fährt lint → check → unit → build und die E2E-Suite b
   falls die Seite mal öffentlich verlinkt wird, nochmal prüfen.
 - `npm audit` meldet Findings ausschließlich in `drizzle-kit` (Dev-Tooling, esbuild-
   Dev-Server) — kein Runtime-Risiko, wird mit einem späteren drizzle-kit-Update verschwinden.
+
+## Lizenz
+
+[MIT](LICENSE)
